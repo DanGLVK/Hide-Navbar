@@ -1,0 +1,6 @@
+
+        Does your KernelSU/APatch fork have its own
+        module-mounting system?
+
+        Vol+ = Yes (skip metamodule check)
+        Vol- = No (default, check for metamodule)

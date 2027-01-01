@@ -1,0 +1,5 @@
+
+        Nascondere la taskbar del launcher?
+        (Android 17+ Pixel Launcher / Launcher3)
+
+        Vol+ = Si , Vol- = No

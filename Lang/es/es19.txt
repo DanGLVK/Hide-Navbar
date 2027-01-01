@@ -1,0 +1,5 @@
+
+        Ocultar la barra de tareas del launcher?
+        (Android 17+ Pixel Launcher / Launcher3)
+
+        Vol+ = Si , Vol- = No

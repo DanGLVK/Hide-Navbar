@@ -19,41 +19,58 @@ fi
 
 LNG="$MODPATH"/Lang/"$LANGS"/"$LANGS"
 
-if [ -d "/data/adb/ksu" ] || [ -d "/data/adb/ap" ]; then
-    METAMODULE_FOUND=false
-    METAMODULE_DISABLED=false
-    for PROP in /data/adb/modules/*/module.prop; do
-        [ -f "$PROP" ] || continue
-        if grep -qE "^metamodule=(1|true)" "$PROP"; then
-            MODDIR=$(dirname "$PROP")
-            if [ -f "$MODDIR/disable" ]; then
-                METAMODULE_DISABLED=true
-            else
-                METAMODULE_FOUND=true
-                break
+# Metamodule is required only on KernelSU/APatch (never on Magisk).
+# Ask whether the user's fork has its own module-mounting system; assume no.
+if $KSU; then
+    cat "$LNG"18.txt
+    if $VKSEL; then
+        :
+    else
+        METAMODULE_FOUND=false
+        METAMODULE_DISABLED=false
+        for PROP in /data/adb/modules/*/module.prop; do
+            [ -f "$PROP" ] || continue
+            if grep -qE "^metamodule=(1|true)" "$PROP"; then
+                MODDIR=$(dirname "$PROP")
+                if [ -f "$MODDIR/disable" ]; then
+                    METAMODULE_DISABLED=true
+                else
+                    METAMODULE_FOUND=true
+                    break
+                fi
             fi
+        done
+        if ! $METAMODULE_FOUND; then
+            if $METAMODULE_DISABLED; then
+                cat "$LNG"14.txt
+            else
+                cat "$LNG"13.txt
+            fi
+            sleep 10
+            am start -a android.intent.action.VIEW -d "https://github.com/Hybrid-Mount/meta-hybrid_mount/releases" >/dev/null 2>&1
+            abort "! No active metamodule found. Aborting!"
         fi
-    done
-    if ! $METAMODULE_FOUND; then
-        if $METAMODULE_DISABLED; then
-            cat "$LNG"14.txt
-        else
-            cat "$LNG"13.txt
-        fi
-        sleep 10
-        am start -a android.intent.action.VIEW -d "https://github.com/Hybrid-Mount/meta-hybrid_mount/releases" >/dev/null 2>&1
-        abort "! No active metamodule found. Aborting!"
     fi
 fi
 
 # ----------------------------------------------------------------------------------------
 # 1. LOAD CONFIGURATION OR COMMENCE INTERACTIVE VOLUME KEY SETUP
 # ----------------------------------------------------------------------------------------
-if [ -f /data/adb/HideNavBar_config.sh ] && $KSU; then
-    ui_print "     Loading saved configuration..."
-    . /data/adb/HideNavBar_config.sh
-else
-    # First time installation: fall back to volume key prompts
+USE_SAVED_CONFIG=false
+TASKBAR_HIDE=false
+if [ -f /data/adb/HideNavBar_config.sh ]; then
+    cat "$LNG"15.txt
+    if $VKSEL; then
+        cat "$LNG"16.txt
+        . /data/adb/HideNavBar_config.sh
+        USE_SAVED_CONFIG=true
+    else
+        cat "$LNG"17.txt
+    fi
+fi
+
+if [ "$USE_SAVED_CONFIG" != true ]; then
+    # First time installation or user chose to reconfigure: run volume key prompts
 
     # Step A: Hide navigation bar
     cat "$LNG"10.txt
@@ -194,7 +211,15 @@ else
     if [ "$DBG" = true ] ; then
         cat "$LNG"7.txt
     fi
-    
+
+    # Step L: Hide launcher taskbar
+    cat "$LNG"19.txt
+    if $VKSEL; then
+        TASKBAR_HIDE=true
+    else
+        TASKBAR_HIDE=false
+    fi
+
     # Save parameters
     echo "GS=$GS" > /data/adb/HideNavBar_config.sh
     echo "BH=$BH" >> /data/adb/HideNavBar_config.sh
@@ -207,6 +232,7 @@ else
     echo "VAR4=$VAR4" >> /data/adb/HideNavBar_config.sh
     echo "VAR5=$VAR5" >> /data/adb/HideNavBar_config.sh
     echo "GCAM=$GCAM" >> /data/adb/HideNavBar_config.sh
+    echo "TASKBAR_HIDE=$TASKBAR_HIDE" >> /data/adb/HideNavBar_config.sh
 fi
 
 # ----------------------------------------------------------------------------------------

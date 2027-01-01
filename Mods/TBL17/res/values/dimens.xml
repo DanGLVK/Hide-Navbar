@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="taskbar_size">0.0dp</dimen>
+    <dimen name="taskbar_phone_size">0.0dp</dimen>
+    <dimen name="taskbar_stashed_size">0.0dp</dimen>
+    <dimen name="taskbar_stashed_small_screen">0.0dp</dimen>
+    <dimen name="taskbar_stashed_handle_width">0.0dp</dimen>
+    <dimen name="taskbar_stashed_handle_height">0.0dp</dimen>
+    <dimen name="taskbar_nav_buttons_size">0.0dp</dimen>
+    <dimen name="navigation_home_handle_width">0.0dp</dimen>
+    <dimen name="transient_taskbar_stashed_height">0.0dp</dimen>
+    <dimen name="transient_taskbar_bottom_margin">0.0dp</dimen>
+    <dimen name="transient_taskbar_min_width">0.0dp</dimen>
+    <dimen name="transient_taskbar_padding">0.0dp</dimen>
+    <dimen name="transient_taskbar_icon_size">0.0dp</dimen>
+    <dimen name="persistent_taskbar_icon_size">0.0dp</dimen>
+    <dimen name="taskbar_suw_frame">0.0dp</dimen>
+    <dimen name="taskbar_suw_insets">0.0dp</dimen>
+    <dimen name="taskbar_unstash_input_area">0.0dp</dimen>
+    <dimen name="taskbar_to_nav_threshold">0.0dp</dimen>
+    <dimen name="taskbar_stashed_below_hover_deadzone_height">0.0dp</dimen>
+    <dimen name="taskbar_stashed_screen_edge_hover_deadzone_height">0.0dp</dimen>
+    <dimen name="taskbar_nudge_pill_height">0.0dp</dimen>
+</resources>

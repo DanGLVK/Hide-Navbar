@@ -1,0 +1,6 @@
+
+        Seu fork KernelSU/APatch tem seu proprio
+        sistema de montagem de modulos?
+
+        Vol+ = Sim (pular verificacao de metamodulo)
+        Vol- = Nao (padrao, verificar metamodulo)

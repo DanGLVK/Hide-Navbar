@@ -1,0 +1,6 @@
+
+        Hat dein KernelSU/APatch-Fork ein eigenes
+        Modul-Mount-System?
+
+        Vol+ = Ja (Metamodul-Pruefung ueberspringen)
+        Vol- = Nein (Standard, auf Metamodul pruefen)

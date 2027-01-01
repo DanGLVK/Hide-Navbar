@@ -1,0 +1,6 @@
+
+        KernelSU/APatch forkunuzun kendi mod
+        montaj sistemi var mi?
+
+        Vol+ = Evet (metamodul kontrolunu atla)
+        Vol- = Hayir (varsayilan, metamodul kontrol et)

@@ -1,5 +1,14 @@
 # Changelog
 
+## v31.0
+• Added Android 17 support for Launcher-based navigation bar, gesture pill, taskbar sizing and keyboard spacing
+• Added taskbar hiding option (installer prompt + WebUI toggle)
+• Added install-time prompt to keep existing config or choose new settings (localized)
+• Metamodule requirement is now skipped on Magisk and can be skipped on KernelSU/APatch forks with their own module mounting
+• Added Xiaomi-only boot watcher to keep navigation_mode set to 2
+• Improved gesture disabling for Android 17 and added WebUI taskbar/gesture controls
+• Updated module description for Android 10-17 support
+
 ## v30.0
 • Massive overhaul with WebUI
 • Improved install script and functions

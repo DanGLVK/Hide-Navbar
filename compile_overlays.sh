@@ -20,6 +20,9 @@ else
     exit 1
 fi
 
+# Taskbar hide option defaults to off for older saved configs
+[ -z "$TASKBAR_HIDE" ] && TASKBAR_HIDE=false
+
 # Determine AAPT version to use first so the function can utilize it
 chmod +x "$MODPATH"/tools/*
 if "$MODPATH"/tools/aapt2 version >/dev/null 2>&1; then
@@ -102,6 +105,17 @@ XOS="$MODPATH"/Mods/HPS7/res/values/dimens.xml
 if [ "$API" -ge 29 ]; then
     # Inject user settings into temporary overlay sources
     sed -i -e "s/0.3/$BH/g" -e "s/0.1/$FH/g" -e "s/0.2/$GS/g" "$RES"
+    # Android 17+ larger bottom gesture area: zero it only when bottom gestures are disabled
+    case "$GS" in
+        0|0.0|0.00|0.000) sed -i -e "s/0.4/$GS/g" "$RES" ;;
+        *) sed -i -e "s/0.4/80.0/g" "$RES" ;;
+    esac
+    # Taskbar frame height: zero when taskbar hide is enabled, otherwise follow navbar height
+    if [ "$TASKBAR_HIDE" = true ]; then
+        sed -i -e "s/0.5/0.0/g" "$RES"
+    else
+        sed -i -e "s/0.5/$BH/g" "$RES"
+    fi
     for file in "$PIXEL" "$STOCK" "$SONY" "$OP" "$NOTHING" "$HYPER" "$XOS"; do
         sed -i -e "s/0.2/$BH/g" -e "s/0.1/$FH/g" "$file"
     done
@@ -150,6 +164,28 @@ if [ "$API" -ge 29 ]; then
     if [ "$HKB" = true ]; then
         mkdir -p "$MODPATH"/system/app/HTK/
         compile_and_sign_overlay "HKBT" "unsigned9.apk" "system/app/HTK/HTK.apk" "compiled9" || { echo "Failed to compile HKBT"; exit 1; }
+    fi
+
+    # Android 17+ dynamic overlays (names changed in SystemUI 17 / Launcher 17)
+    if [ "$VAR3" = "HP" ]; then
+        mkdir -p "$MODPATH"/system/app/HP17/ "$MODPATH"/compiled10
+        compile_and_sign_overlay "HP17" "unsigned10.apk" "system/app/HP17/HP17.apk" "compiled10" || { echo "Failed to compile HP17"; exit 1; }
+    fi
+    if [ "$VAR4" = "PH" ]; then
+        mkdir -p "$MODPATH"/system/app/PH17/ "$MODPATH"/compiled11
+        compile_and_sign_overlay "PH17" "unsigned11.apk" "system/app/PH17/PH17.apk" "compiled11" || { echo "Failed to compile PH17"; exit 1; }
+    fi
+    if [ "$VAR5" = "HL" ]; then
+        mkdir -p "$MODPATH"/system/app/HL17/ "$MODPATH"/compiled12
+        compile_and_sign_overlay "HL17" "unsigned12.apk" "system/app/HL17/HL17.apk" "compiled12" || { echo "Failed to compile HL17"; exit 1; }
+    fi
+
+    # Taskbar hiding (Android 17+ launcher taskbar)
+    if [ "$TASKBAR_HIDE" = true ]; then
+        mkdir -p "$MODPATH"/system/app/TB17/ "$MODPATH"/system/app/TBS17/ "$MODPATH"/system/app/TBL17/ "$MODPATH"/compiled13 "$MODPATH"/compiled14 "$MODPATH"/compiled15
+        compile_and_sign_overlay "TB17" "unsigned13.apk" "system/app/TB17/TB17.apk" "compiled13" || { echo "Failed to compile TB17"; exit 1; }
+        compile_and_sign_overlay "TBS17" "unsigned14.apk" "system/app/TBS17/TBS17.apk" "compiled14" || { echo "Failed to compile TBS17"; exit 1; }
+        compile_and_sign_overlay "TBL17" "unsigned15.apk" "system/app/TBL17/TBL17.apk" "compiled15" || { echo "Failed to compile TBL17"; exit 1; }
     fi
 
     # FIX: Cleanly copy conditional extras directly to system/app/ while blocking Q, QS, and Qtmp

@@ -1,0 +1,6 @@
+
+        Tu fork de KernelSU/APatch tiene su propio
+        sistema de montaje de modulos?
+
+        Vol+ = Si (omitir comprobacion de metamodulo)
+        Vol- = No (predeterminado, comprobar metamodulo)

@@ -11,7 +11,8 @@ HD=true
 VAR3=HP
 VAR4=PH
 VAR5=HL
-GCAM=false`,
+GCAM=false
+TASKBAR_HIDE=false`,
     stderr: ''
   },
   'grep "^version=" /data/adb/modules/HideNavBar/module.prop': {

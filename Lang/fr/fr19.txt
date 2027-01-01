@@ -1,0 +1,5 @@
+
+        Masquer la barre des taches du lanceur ?
+        (Android 17+ Pixel Launcher / Launcher3)
+
+        Vol+ = Oui , Vol- = Non

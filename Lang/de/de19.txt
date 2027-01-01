@@ -1,0 +1,5 @@
+
+        Launcher-Taskleiste ausblenden?
+        (Android 17+ Pixel Launcher / Launcher3)
+
+        Vol+ = Ja , Vol- = Nein

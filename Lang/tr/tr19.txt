@@ -1,0 +1,5 @@
+
+        Başlatıcı görev çubuğu gizlensin mi?
+        (Android 17+ Pixel Launcher / Launcher3)
+
+        Vol+ = Evet , Vol- = Hayır

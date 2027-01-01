@@ -8,6 +8,8 @@ const translations = {
     section_navbar: "Navigation Bar",
     lbl_hide_navbar: "Hide Navigation Bar",
     desc_hide_navbar: "Remove the navigation bar completely",
+    lbl_hide_taskbar: "Hide Launcher Taskbar",
+    desc_hide_taskbar: "Disable the Pixel Launcher taskbar on Android 17+",
     lbl_navbar_height: "Navbar Height",
     desc_navbar_height: "Set custom height for the gesture area",
     lbl_gesture_sensitivity: "Gesture Sensitivity",
@@ -47,6 +49,8 @@ const translations = {
     section_navbar: "Navigationsleiste",
     lbl_hide_navbar: "Navigationsleiste ausblenden",
     desc_hide_navbar: "Entfernt die Navigationsleiste vollständig",
+    lbl_hide_taskbar: "Launcher-Taskleiste ausblenden",
+    desc_hide_taskbar: "Taskleiste des Pixel Launchers ab Android 17 deaktivieren",
     lbl_navbar_height: "Höhe der Leiste",
     desc_navbar_height: "Höhe des Gestenbereichs anpassen",
     lbl_gesture_sensitivity: "Gesten-Empfindlichkeit",
@@ -86,6 +90,8 @@ const translations = {
     section_navbar: "Barra de Navegación",
     lbl_hide_navbar: "Ocultar Barra de Navegación",
     desc_hide_navbar: "Eliminar la barra de navegación por completo",
+    lbl_hide_taskbar: "Ocultar barra de tareas del launcher",
+    desc_hide_taskbar: "Desactiva la barra de tareas de Pixel Launcher en Android 17+",
     lbl_navbar_height: "Altura de la Barra",
     desc_navbar_height: "Establece altura personalizada del área de gestos",
     lbl_gesture_sensitivity: "Sensibilidad de Gestos",
@@ -125,6 +131,8 @@ const translations = {
     section_navbar: "Barre de Navigation",
     lbl_hide_navbar: "Masquer la Barre de Navigation",
     desc_hide_navbar: "Supprimer complètement la barre de navigation",
+    lbl_hide_taskbar: "Masquer la barre des taches du lanceur",
+    desc_hide_taskbar: "Desactive la barre des taches de Pixel Launcher sur Android 17+",
     lbl_navbar_height: "Hauteur de la Barre",
     desc_navbar_height: "Régler la hauteur de la zone de gestes",
     lbl_gesture_sensitivity: "Sensibilité des Gestes",
@@ -164,6 +172,8 @@ const translations = {
     section_navbar: "Bilah Navigasi",
     lbl_hide_navbar: "Sembunyikan Bilah Navigasi",
     desc_hide_navbar: "Hapus bilah navigasi sepenuhnya",
+    lbl_hide_taskbar: "Sembunyikan Taskbar Launcher",
+    desc_hide_taskbar: "Nonaktifkan taskbar Pixel Launcher di Android 17+",
     lbl_navbar_height: "Tinggi Bilah",
     desc_navbar_height: "Atur tinggi khusus untuk area gerakan",
     lbl_gesture_sensitivity: "Sensitivitas Gerakan",
@@ -203,6 +213,8 @@ const translations = {
     section_navbar: "Barra di Navigazione",
     lbl_hide_navbar: "Nascondi Barra di Navigazione",
     desc_hide_navbar: "Rimuovi completamente la barra di navigazione",
+    lbl_hide_taskbar: "Nascondi la taskbar del launcher",
+    desc_hide_taskbar: "Disattiva la taskbar di Pixel Launcher su Android 17+",
     lbl_navbar_height: "Altezza Barra",
     desc_navbar_height: "Imposta un'altezza personalizzata per l'area gesti",
     lbl_gesture_sensitivity: "Sensibilità Gesti",
@@ -242,6 +254,8 @@ const translations = {
     section_navbar: "Barra de Navegação",
     lbl_hide_navbar: "Ocultar Barra de Navegação",
     desc_hide_navbar: "Remover a barra de navegação completamente",
+    lbl_hide_taskbar: "Ocultar barra de tarefas do launcher",
+    desc_hide_taskbar: "Desativa a barra de tarefas do Pixel Launcher no Android 17+",
     lbl_navbar_height: "Altura da Barra",
     desc_navbar_height: "Definir altura personalizada da área de gestos",
     lbl_gesture_sensitivity: "Sensibilidade dos Gestos",
@@ -281,6 +295,8 @@ const translations = {
     section_navbar: "Панель навигации",
     lbl_hide_navbar: "Скрыть панель навигации",
     desc_hide_navbar: "Полностью удалить панель навигации",
+    lbl_hide_taskbar: "Скрыть панель задач лаунчера",
+    desc_hide_taskbar: "Отключить панель задач Pixel Launcher на Android 17+",
     lbl_navbar_height: "Высота панели",
     desc_navbar_height: "Установить высоту чувствительной области жестов",
     lbl_gesture_sensitivity: "Чувствительность жестов",
@@ -320,6 +336,8 @@ const translations = {
     section_navbar: "Gezinti Çubuğu",
     lbl_hide_navbar: "Gezinti Çubuğunu Gizle",
     desc_hide_navbar: "Gezinti çubuğunu tamamen kaldırır",
+    lbl_hide_taskbar: "Başlatıcı görev çubuğunu gizle",
+    desc_hide_taskbar: "Android 17+ üzerinde Pixel Launcher görev çubuğunu devre dışı bırak",
     lbl_navbar_height: "Çubuk Yüksekliği",
     desc_navbar_height: "Gezinti alanı için özel yükseklik ayarla",
     lbl_gesture_sensitivity: "Hareket Hassasiyeti",
@@ -359,6 +377,8 @@ const translations = {
     section_navbar: "导航栏",
     lbl_hide_navbar: "隐藏导航栏",
     desc_hide_navbar: "完全移除底部导航栏区域",
+    lbl_hide_taskbar: "隐藏桌面任务栏",
+    desc_hide_taskbar: "在 Android 17+ 上禁用 Pixel Launcher 任务栏",
     lbl_navbar_height: "导航栏高度",
     desc_navbar_height: "自定义手势触发区域的高度",
     lbl_gesture_sensitivity: "手势灵敏度",
@@ -405,6 +425,7 @@ let currentConfig = {};
 // DOM Elements
 const elements = {
   opt_hide_navbar: document.getElementById('opt_hide_navbar'),
+  opt_hide_taskbar: document.getElementById('opt_hide_taskbar'),
   opt_navbar_height: document.getElementById('opt_navbar_height'),
   val_navbar_height: document.getElementById('val_navbar_height'),
   container_navbar_height: document.getElementById('container_navbar_height'),
@@ -540,6 +561,9 @@ async function loadCurrentConfig() {
   // 1. Hide Navbar
   const isNavbarHidden = currentConfig.BH === 0 || currentConfig.BH === 0.0 || currentConfig.BH === '0' || currentConfig.BH === '0.0';
   elements.opt_hide_navbar.checked = isNavbarHidden;
+
+  // 1b. Hide Launcher Taskbar
+  elements.opt_hide_taskbar.checked = (currentConfig.TASKBAR_HIDE === 'true' || currentConfig.TASKBAR_HIDE === true);
   
   // 2. Navbar Height
   const heightVal = parseFloat(currentConfig.BH);
@@ -621,7 +645,8 @@ function parseShellConfig(shellStr) {
     VAR3: 'HP',
     VAR4: 'PH',
     VAR5: 'HL',
-    GCAM: false
+    GCAM: false,
+    TASKBAR_HIDE: false
   };
 
   if (!shellStr) return defaults;
@@ -651,6 +676,12 @@ function setupEventListeners() {
   elements.opt_hide_navbar.addEventListener('change', e => {
     toggleNavbarHeightVisibility(!e.target.checked);
     currentConfig.BH = e.target.checked ? 0 : parseFloat(elements.opt_navbar_height.value);
+    checkChanges();
+  });
+
+  // Hide Launcher Taskbar toggle
+  elements.opt_hide_taskbar.addEventListener('change', e => {
+    currentConfig.TASKBAR_HIDE = e.target.checked;
     checkChanges();
   });
 
@@ -824,7 +855,7 @@ function checkChanges() {
   
   // We compare settings that require a reboot to take effect
   // DBG and SD are excluded because they apply instantly
-  const rebootRequiredKeys = ['BH', 'GS', 'FH', 'HKB', 'HD', 'VAR3', 'VAR4', 'VAR5', 'GCAM'];
+  const rebootRequiredKeys = ['BH', 'GS', 'FH', 'HKB', 'HD', 'VAR3', 'VAR4', 'VAR5', 'GCAM', 'TASKBAR_HIDE'];
   
   for (const key of rebootRequiredKeys) {
     if (String(originalConfig[key]) !== String(currentConfig[key])) {
@@ -858,7 +889,8 @@ async function saveAndRecompile() {
       }
     }
     
-    const configContent = `GS=${currentConfig.GS}
+    const gsVal = elements.opt_disable_home.checked ? 0 : currentConfig.GS;
+    const configContent = `GS=${gsVal}
 BH=${bhVal}
 FH=${fhVal}
 HKB=${currentConfig.HKB}
@@ -868,7 +900,8 @@ HD=${currentConfig.HD}
 VAR3=${currentConfig.VAR3}
 VAR4=${currentConfig.VAR4}
 VAR5=${currentConfig.VAR5}
-GCAM=${currentConfig.GCAM}`;
+GCAM=${currentConfig.GCAM}
+TASKBAR_HIDE=${currentConfig.TASKBAR_HIDE}`;
 
     // Write config file to data path
     const writeCmd = await exec(`echo "${configContent}" > /data/adb/HideNavBar_config.sh`);

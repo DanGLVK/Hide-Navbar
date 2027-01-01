@@ -1,0 +1,8 @@
+
+        Trovato un file di configurazione esistente.
+
+        Usare la configurazione salvata?
+
+        Vol+ = Si (mantieni le impostazioni salvate)
+
+        Vol- = No (scegli nuove impostazioni)

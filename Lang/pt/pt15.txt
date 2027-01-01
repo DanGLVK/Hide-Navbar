@@ -1,0 +1,8 @@
+
+        Arquivo de configuracao existente encontrado.
+
+        Usar a configuracao salva?
+
+        Vol+ = Sim (manter configuracoes salvas)
+
+        Vol- = Nao (escolher novas configuracoes)

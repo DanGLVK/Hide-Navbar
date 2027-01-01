@@ -1,0 +1,6 @@
+
+        Apakah fork KernelSU/APatch Anda memiliki
+        sistem pemasangan modul sendiri?
+
+        Vol+ = Iya (lewati pemeriksaan metamodul)
+        Vol- = Tidak (bawaan, periksa metamodul)

@@ -1,0 +1,8 @@
+
+        Se encontro un archivo de configuracion existente.
+
+        Usar la configuracion guardada?
+
+        Vol+ = Si (mantener ajustes guardados)
+
+        Vol- = No (elegir nuevos ajustes)

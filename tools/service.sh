@@ -41,6 +41,12 @@ dan.overlaye
 dan.aosp
 dan.overlayf
 dan.overlayg
+dan.overlay17hp
+dan.overlay17ph
+dan.overlay17hl
+dan.overlay17tb
+dan.overlay17tbs
+dan.overlay17tbl
 dan.sonymobile
 dan.oneplus
 dan.nothing
@@ -52,3 +58,28 @@ for overlay in $OVERLAYS; do
     cmd overlay enable "$overlay"
     sleep 1
 done
+
+# ---------------------------------------------------------
+# 4. XIAOMI NAVIGATION MODE WATCHER
+# Only on Xiaomi/Redmi/POCO/HyperOS devices: keep navigation_mode
+# set to 2 (gesture navigation) whenever it is changed away from 2.
+# ---------------------------------------------------------
+MANUFACTURER=$(getprop ro.product.manufacturer | tr '[:upper:]' '[:lower:]')
+BRAND=$(getprop ro.product.brand | tr '[:upper:]' '[:lower:]')
+MODEL=$(getprop ro.product.model | tr '[:upper:]' '[:lower:]')
+
+IS_XIAOMI=false
+if echo "$MANUFACTURER $BRAND $MODEL" | grep -qiE 'xiaomi|redmi|poco' || \
+   [ -n "$(getprop ro.miui.ui.version.name)" ] || \
+   [ -n "$(getprop ro.miui.ui.version.code)" ]; then
+    IS_XIAOMI=true
+fi
+
+if [ "$IS_XIAOMI" = true ]; then
+    while true; do
+        if [ "$(settings get secure navigation_mode 2>/dev/null)" != "2" ]; then
+            settings put secure navigation_mode 2
+        fi
+        sleep 5
+    done
+fi

@@ -1,0 +1,8 @@
+
+        File konfigurasi yang ada ditemukan.
+
+        Gunakan konfigurasi yang tersimpan?
+
+        Vol+ = Iya (simpan pengaturan lama)
+
+        Vol- = Tidak (pilih pengaturan baru)

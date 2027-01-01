@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="navigation_handle_bottom">0.0dp</dimen>
+    <dimen name="navigation_handle_radius">0.0dp</dimen>
+    <dimen name="navigation_handle_sample_horizontal_margin">0.0dp</dimen>
+    <dimen name="navigation_home_handle_width">0.0dp</dimen>
+    <dimen name="navigation_home_handle_additional_height_for_animation">0.0dp</dimen>
+    <dimen name="navigation_home_handle_additional_width_for_animation">0.0dp</dimen>
+    <dimen name="navigation_home_handle_shrink_width_for_animation">0.0dp</dimen>
+</resources>

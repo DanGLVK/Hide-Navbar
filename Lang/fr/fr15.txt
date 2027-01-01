@@ -1,0 +1,8 @@
+
+        Fichier de configuration existant trouve.
+
+        Utiliser la configuration enregistree ?
+
+        Vol+ = Oui (garder les parametres enregistres)
+
+        Vol- = Non (choisir de nouveaux parametres)

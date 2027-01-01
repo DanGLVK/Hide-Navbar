@@ -1,0 +1,8 @@
+
+        Mevcut yapilandirma dosyasi bulundu.
+
+        Kayitli yapilandirma kullanilsin mi?
+
+        Vol+ = Evet (kayitli ayarlari koru)
+
+        Vol- = Hayir (yeni ayarlar sec)

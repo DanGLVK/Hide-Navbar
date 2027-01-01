@@ -1,0 +1,8 @@
+
+        Vorhandene Konfigurationsdatei gefunden.
+
+        Gespeicherte Konfiguration verwenden?
+
+        Vol+ = Ja (gespeicherte Einstellungen behalten)
+
+        Vol- = Nein (neue Einstellungen waehlen)
