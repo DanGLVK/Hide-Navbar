@@ -31,6 +31,8 @@ Since June 2026, development of this module has been made with AI (DeepSeek) to 
 - Etherium/ETH (0x2c8d02EA7202eaf9DAC14af6ABc178Cb34Cd3f00)
 
 ### Translation
+ Since the last release, some translations in this module are machine-made. Users are still free to contribute alternative translations if they believe they are better suited.
+
  If you wish to have the installer translated to your language send me a text file containing all lines (inside ui_print in common/install.sh) either on Github or my Email
 
 Be sure to omit special symbols such as á,ã as Magisk/KSU's terminal window won't render them properly 
