@@ -4,9 +4,6 @@
 
 This Magisk Module lets you tweak the appearence of Android 10-15's navigation bar.
 
-## AI Usage Disclaimer
-Since June 2026, development of this module has been made with AI (DeepSeek) to build the WebUI and speed up development. Users who have technical or moral objections to AI may stop using the module if they so choose.
-
 ## Requirements
 - Android 10-15
 - Magisk 20+ or KernelSU (likely Apatch as well)
@@ -21,6 +18,9 @@ Since June 2026, development of this module has been made with AI (DeepSeek) to 
 - GSI compabitility isn't guaranteed due to Magisk's inconsistent GSI support
 - Navbar coloring (getting light/dark) doesn't work on Android 11+ (using the Coloring fix/workaround option may fix it but it's not guaranteed)
 - KernelSU users need to add the SystemUI app to the root list (no need to grant root access, just make sure unmount modules is disabled to it)
+
+## AI Usage Disclaimer
+Since June 2026, development of this module has been made with AI (DeepSeek) to build the WebUI and speed up development. Users who have technical or moral objections to AI may stop using the module if they so choose.
 
 ## Links
 - [GitHub](https://github.com/Magisk-Modules-Repo/HideNavBar) 
