@@ -4,6 +4,9 @@
 
 This Magisk Module lets you tweak the appearence of Android 10-15's navigation bar.
 
+## AI Usage Disclaimer
+Since June 2026, development of this module has been made with AI (DeepSeek) to build the WebUI and speed up development. Users who have technical or moral objections to AI may stop using the module if they so choose.
+
 ## Requirements
 - Android 10-15
 - Magisk 20+ or KernelSU (likely Apatch as well)
