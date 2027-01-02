@@ -20,7 +20,7 @@ This Magisk Module lets you tweak the appearence of Android 10-15's navigation b
 - KernelSU users need to add the SystemUI app to the root list (no need to grant root access, just make sure unmount modules is disabled to it)
 
 ## AI Usage Disclaimer
-Since June 2026, development of this module has been made with AI (DeepSeek) to build the WebUI and speed up development. Users who have technical or moral objections to AI may stop using the module if they so choose.
+Since June 2026, development of this module has been made with AI (DeepSeek) to build the WebUI and speed up development. Users who have technical or moral objections to AI may stop using the module if they so choose. I remain committed to this project regardless, and I am thankful to everyone — including those who choose to leave due to AI usage.
 
 ## Links
 - [GitHub](https://github.com/Magisk-Modules-Repo/HideNavBar) 
